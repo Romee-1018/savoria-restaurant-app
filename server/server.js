@@ -68,6 +68,10 @@ app.use((req, res) => {
 // Error handler
 app.use((err, req, res, next) => {
   console.error(err);
+  // For database problems show only the error type/code (never the message or connection string)
+  if (/Mongo/.test(err.name || "")) {
+    return res.status(500).json({ error: "Database error", type: err.name, code: err.code || null });
+  }
   res.status(500).json({ error: "Server error" });
 });
 
