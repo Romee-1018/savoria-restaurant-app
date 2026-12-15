@@ -9,6 +9,8 @@ Setup, credentials, testing steps and the new API endpoints are in
 
 Deployed on Vercel: https://savoria-api-romee.vercel.app (the APK built with EAS uses this API).
 
+**Download APK:** [Savoria v1.0.0 - Quiz 4 release](https://github.com/Romee-1018/savoria-restaurant-app/releases/tag/v1.0.0-quiz4) (file `Savoria-quiz4.apk`).
+
 ---
 
 ## Assignment 2 — Backend and Database (Fall 2026)
