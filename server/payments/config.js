@@ -44,10 +44,11 @@ const paymentConfig = () => {
   return {
     // Address of THIS server that the phone's browser can open,
     // e.g. http://192.168.1.7:5000 (same IP as BASE_URL in src/api/client.js).
-    // On Render, RENDER_EXTERNAL_URL (https://<service>.onrender.com) is set automatically.
+    // On Render / Vercel the platform sets RENDER_EXTERNAL_URL / VERCEL_PROJECT_PRODUCTION_URL automatically.
     publicUrl: (
       env("PUBLIC_SERVER_URL") ||
       env("RENDER_EXTERNAL_URL") ||
+      (env("VERCEL_PROJECT_PRODUCTION_URL") ? `https://${env("VERCEL_PROJECT_PRODUCTION_URL")}` : "") ||
       `http://localhost:${env("PORT", "5000")}`
     ).replace(/\/+$/, ""),
     jazzcash,
