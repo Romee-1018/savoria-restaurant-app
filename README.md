@@ -7,6 +7,8 @@ server shows a demo checkout page, so the full flow still works.
 Setup, credentials, testing steps and the new API endpoints are in
 [`Q4/PAYMENT_INTEGRATION.md`](Q4/PAYMENT_INTEGRATION.md).
 
+Deployed on Vercel: https://savoria-api-romee.vercel.app (the APK built with EAS uses this API).
+
 ---
 
 ## Assignment 2 — Backend and Database (Fall 2026)
