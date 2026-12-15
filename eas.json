@@ -10,7 +10,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://CHANGE-ME.onrender.com"
+        "EXPO_PUBLIC_API_URL": "https://savoria-api-romee.onrender.com"
       }
     },
     "production": {
@@ -18,7 +18,7 @@
         "buildType": "app-bundle"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://CHANGE-ME.onrender.com"
+        "EXPO_PUBLIC_API_URL": "https://savoria-api-romee.onrender.com"
       }
     }
   }

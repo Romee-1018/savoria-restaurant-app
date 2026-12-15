@@ -43,8 +43,13 @@ const paymentConfig = () => {
 
   return {
     // Address of THIS server that the phone's browser can open,
-    // e.g. http://192.168.1.7:5000 (same IP as BASE_URL in src/api/client.js)
-    publicUrl: env("PUBLIC_SERVER_URL", `http://localhost:${env("PORT", "5000")}`).replace(/\/+$/, ""),
+    // e.g. http://192.168.1.7:5000 (same IP as BASE_URL in src/api/client.js).
+    // On Render, RENDER_EXTERNAL_URL (https://<service>.onrender.com) is set automatically.
+    publicUrl: (
+      env("PUBLIC_SERVER_URL") ||
+      env("RENDER_EXTERNAL_URL") ||
+      `http://localhost:${env("PORT", "5000")}`
+    ).replace(/\/+$/, ""),
     jazzcash,
     easypaisa,
   };

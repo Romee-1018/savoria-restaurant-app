@@ -1,10 +1,12 @@
-# Render Blueprint for the backend (Render dashboard -> New -> Blueprint, pick this repo).
-# Secrets (MONGO_URI, JWT_SECRET, PUBLIC_SERVER_URL) are entered in the Render dashboard, never committed.
+# Render Blueprint for the backend: Render dashboard -> New -> Blueprint -> pick this repo.
+# Render asks for MONGO_URI (your Atlas mongodb+srv://... string). Secrets are never committed.
+# PUBLIC_SERVER_URL is optional: the server uses RENDER_EXTERNAL_URL that Render sets itself.
 services:
   - type: web
-    name: savoria-api
+    name: savoria-api-romee
     runtime: node
     plan: free
+    region: singapore
     rootDir: server
     buildCommand: npm install
     startCommand: npm start
@@ -14,7 +16,9 @@ services:
         sync: false
       - key: JWT_SECRET
         generateValue: true
-      - key: PUBLIC_SERVER_URL
-        sync: false   # https://<your-service>.onrender.com
       - key: PAYMENT_MODE
         value: mock
+      - key: AUTO_SEED
+        value: "true"
+      - key: NODE_VERSION
+        value: "22"

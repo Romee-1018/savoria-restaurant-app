@@ -44,7 +44,17 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-connectDB().then(() => {
+connectDB().then(async () => {
+  // AUTO_SEED=true (set on Render): fill a brand-new, empty database with the demo data.
+  // Never deletes or duplicates anything if data already exists.
+  if ((process.env.AUTO_SEED || "").trim().toLowerCase() === "true") {
+    try {
+      await require("./seedData").autoSeedIfEmpty();
+    } catch (error) {
+      console.error("AUTO_SEED failed:", error.message);
+    }
+  }
+
   app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
   });
